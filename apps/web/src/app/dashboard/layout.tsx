@@ -41,6 +41,9 @@ export default async function DashboardLayout({
           <Link href="/dashboard/housekeeping" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-zinc-800 text-zinc-300">
             Housekeeping
           </Link>
+          <Link href="/dashboard/profile" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-zinc-800 text-zinc-300">
+            Profile
+          </Link>
         </nav>
         <div className="border-t border-zinc-800 p-4">
           <div className="text-sm font-medium text-zinc-300 break-all">{user.email}</div>
