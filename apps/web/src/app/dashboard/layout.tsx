@@ -41,6 +41,9 @@ export default async function DashboardLayout({
           <Link href="/dashboard/housekeeping" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-zinc-800 text-zinc-300">
             Housekeeping
           </Link>
+          <Link href="/dashboard/billing" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-zinc-800 text-zinc-300">
+            Billing
+          </Link>
           <Link href="/dashboard/profile" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-zinc-800 text-zinc-300">
             Profile
           </Link>
