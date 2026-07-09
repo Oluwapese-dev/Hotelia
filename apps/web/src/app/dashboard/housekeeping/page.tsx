@@ -1,76 +1,121 @@
-import { updateRoomStatus } from '../actions'
 import { createClient } from '@/utils/supabase/server'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { redirect } from 'next/navigation'
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { AlertCircle, CheckCircle2 } from "lucide-react"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { StatusButton } from './status-button'
 
-export default async function HousekeepingPage() {
+export default async function HousekeepingPage(props: { searchParams?: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  const searchParams = await props.searchParams
+  const error = searchParams?.error as string | undefined
+  const message = searchParams?.message as string | undefined
+
   const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
 
-  const { data: rooms } = await supabase
+  if (!user) {
+    redirect('/login')
+  }
+
+  // Fetch rooms with properties and room types
+  const { data: rooms, error: roomsError } = await supabase
     .from('rooms')
-    .select('id, room_number, status, room_types(name)')
-    .order('room_number')
-
-  const columns = ['clean', 'dirty', 'maintenance']
-  const roomsByStatus = columns.reduce((acc, status) => {
-    acc[status] = rooms?.filter(r => r.status === status) || []
-    return acc
-  }, {} as Record<string, any[]>)
+    .select(`
+      id,
+      room_number,
+      status,
+      properties ( name ),
+      room_types ( name )
+    `)
+    .order('room_number', { ascending: true })
 
   return (
-    <div className="space-y-6 h-full flex flex-col">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Housekeeping Board</h1>
+    <div className="space-y-10 max-w-6xl mx-auto">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground mb-6">Housekeeping</h1>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1 min-h-0">
-        {columns.map(status => (
-          <div key={status} className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-            <h2 className="font-semibold text-zinc-100 capitalize mb-4 flex items-center justify-between">
-              {status}
-              <span className="bg-zinc-800 text-zinc-400 text-xs py-0.5 px-2 rounded-full">
-                {roomsByStatus[status].length}
-              </span>
-            </h2>
-            <div className="flex-1 overflow-y-auto space-y-3 pr-2">
-              {roomsByStatus[status].map(room => (
-                <Card key={room.id} className="border-zinc-800 bg-zinc-900 shadow-sm">
-                  <CardHeader className="p-4 pb-0">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <CardTitle className="text-base font-bold text-white">Room {room.room_number}</CardTitle>
-                        <p className="text-xs text-zinc-500 mt-1">{room.room_types?.name}</p>
+      {error && (
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Error</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+
+      {message && (
+        <Alert className="border-green-500 text-green-500 bg-green-500/10">
+          <CheckCircle2 className="h-4 w-4" />
+          <AlertTitle>Success</AlertTitle>
+          <AlertDescription>{message}</AlertDescription>
+        </Alert>
+      )}
+
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-foreground">Room Status Board</h2>
+        </div>
+
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900 overflow-hidden shadow-sm">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-zinc-800 hover:bg-transparent bg-zinc-950/50">
+                <TableHead className="text-zinc-400">Room</TableHead>
+                <TableHead className="text-zinc-400">Property</TableHead>
+                <TableHead className="text-zinc-400">Type</TableHead>
+                <TableHead className="text-zinc-400">Current Status</TableHead>
+                <TableHead className="text-zinc-400 text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {roomsError || !rooms?.length ? (
+                <TableRow className="border-zinc-800 hover:bg-transparent">
+                  <TableCell colSpan={5} className="h-24 text-center text-zinc-500">
+                    No rooms found. Add some in Settings first.
+                  </TableCell>
+                </TableRow>
+              ) : (
+                rooms.map((room: any) => (
+                  <TableRow key={room.id} className="border-zinc-800 hover:bg-zinc-800/50">
+                    <TableCell className="font-bold text-lg text-white">
+                      {room.room_number}
+                    </TableCell>
+                    <TableCell className="text-zinc-300">
+                      {room.properties?.name}
+                    </TableCell>
+                    <TableCell className="text-zinc-400">
+                      {room.room_types?.name}
+                    </TableCell>
+                    <TableCell>
+                      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold
+                        ${room.status === 'clean' ? 'bg-green-500/10 text-green-500' : 
+                          room.status === 'dirty' ? 'bg-red-500/10 text-red-500 border-red-500/20 border' : 
+                          room.status === 'occupied' ? 'bg-blue-500/10 text-blue-500' :
+                          'bg-yellow-500/10 text-yellow-500'}`}
+                      >
+                        {room.status.replace('_', ' ').toUpperCase()}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <StatusButton roomId={room.id} status="clean" currentStatus={room.status} />
+                        <StatusButton roomId={room.id} status="dirty" currentStatus={room.status} />
+                        <StatusButton roomId={room.id} status="maintenance" currentStatus={room.status} />
                       </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-4">
-                    <form action={updateRoomStatus} className="flex gap-2">
-                      <input type="hidden" name="room_id" value={room.id} />
-                      {columns.filter(c => c !== status).map(targetStatus => (
-                        <Button
-                          key={targetStatus}
-                          type="submit"
-                          name="new_status"
-                          value={targetStatus}
-                          variant="outline"
-                          size="sm"
-                          className="flex-1 border-zinc-700 bg-zinc-800/50 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white capitalize"
-                        >
-                          {targetStatus}
-                        </Button>
-                      ))}
-                    </form>
-                  </CardContent>
-                </Card>
-              ))}
-              {roomsByStatus[status].length === 0 && (
-                <div className="text-center text-sm text-zinc-500 italic py-8 border-2 border-dashed border-zinc-800 rounded-lg">
-                  No rooms
-                </div>
+                    </TableCell>
+                  </TableRow>
+                ))
               )}
-            </div>
-          </div>
-        ))}
+            </TableBody>
+          </Table>
+        </div>
       </div>
     </div>
   )

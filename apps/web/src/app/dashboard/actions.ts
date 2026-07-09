@@ -2,7 +2,15 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { cookies } from 'next/headers'
 import { createClient } from '@/utils/supabase/server'
+
+// Phase 10: Multi-Property Franchise Mode
+export async function setActiveProperty(propertyId: string) {
+  const cookieStore = await cookies()
+  cookieStore.set('active_property_id', propertyId, { path: '/' })
+  revalidatePath('/dashboard', 'layout')
+}
 
 export async function createGuest(formData: FormData) {
   const supabase = await createClient()

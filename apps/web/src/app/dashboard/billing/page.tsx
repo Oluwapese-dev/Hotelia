@@ -1,4 +1,5 @@
 import { createClient } from '@/utils/supabase/server'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import {
   Table,
@@ -12,6 +13,22 @@ import { Button } from "@/components/ui/button"
 
 export default async function BillingPage() {
   const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    redirect('/login')
+  }
+
+  const { data: userData } = await supabase
+    .from('users')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  const role = userData?.role
+  if (role === 'housekeeper') {
+    redirect('/dashboard?error=Unauthorized')
+  }
 
   // Fetch all folios, joined with reservation details (guest and room)
   const { data: folios, error } = await supabase

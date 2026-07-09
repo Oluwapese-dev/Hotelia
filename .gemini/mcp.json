@@ -2,6 +2,12 @@
   "mcpServers": {
     "supabase": {
       "serverUrl": "https://mcp.supabase.com/mcp?project_ref=dolubyeksdnxdhdcfqvs"
+    },
+    "stitch": {
+      "serverUrl": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "AQ.Ab8RN6K-l0cIZdbDt3bruNHpzb1AMvkpEI-631jWoPxkuIQQ7w"
+      }
     }
   }
 }
