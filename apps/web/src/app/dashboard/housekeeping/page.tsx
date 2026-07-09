@@ -1,5 +1,7 @@
-import { updateRoomStatus } from '../../actions'
+import { updateRoomStatus } from '../actions'
 import { createClient } from '@/utils/supabase/server'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 
 export default async function HousekeepingPage() {
   const supabase = await createClient()
@@ -32,28 +34,34 @@ export default async function HousekeepingPage() {
             </h2>
             <div className="flex-1 overflow-y-auto space-y-3 pr-2">
               {roomsByStatus[status].map(room => (
-                <div key={room.id} className="rounded-lg border border-zinc-800 bg-zinc-900 p-4 shadow-sm">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-bold text-white">Room {room.room_number}</h3>
-                      <p className="text-xs text-zinc-500">{room.room_types?.name}</p>
+                <Card key={room.id} className="border-zinc-800 bg-zinc-900 shadow-sm">
+                  <CardHeader className="p-4 pb-0">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <CardTitle className="text-base font-bold text-white">Room {room.room_number}</CardTitle>
+                        <p className="text-xs text-zinc-500 mt-1">{room.room_types?.name}</p>
+                      </div>
                     </div>
-                  </div>
-                  <form action={updateRoomStatus} className="mt-4 flex gap-2">
-                    <input type="hidden" name="room_id" value={room.id} />
-                    {columns.filter(c => c !== status).map(targetStatus => (
-                      <button
-                        key={targetStatus}
-                        type="submit"
-                        name="new_status"
-                        value={targetStatus}
-                        className="flex-1 rounded border border-zinc-700 bg-zinc-800 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors capitalize"
-                      >
-                        {targetStatus}
-                      </button>
-                    ))}
-                  </form>
-                </div>
+                  </CardHeader>
+                  <CardContent className="p-4 pt-4">
+                    <form action={updateRoomStatus} className="flex gap-2">
+                      <input type="hidden" name="room_id" value={room.id} />
+                      {columns.filter(c => c !== status).map(targetStatus => (
+                        <Button
+                          key={targetStatus}
+                          type="submit"
+                          name="new_status"
+                          value={targetStatus}
+                          variant="outline"
+                          size="sm"
+                          className="flex-1 border-zinc-700 bg-zinc-800/50 text-xs font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white capitalize"
+                        >
+                          {targetStatus}
+                        </Button>
+                      ))}
+                    </form>
+                  </CardContent>
+                </Card>
               ))}
               {roomsByStatus[status].length === 0 && (
                 <div className="text-center text-sm text-zinc-500 italic py-8 border-2 border-dashed border-zinc-800 rounded-lg">

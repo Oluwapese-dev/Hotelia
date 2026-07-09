@@ -1,5 +1,14 @@
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { Button } from "@/components/ui/button"
 
 export default async function ReservationsPage() {
   const supabase = await createClient()
@@ -22,44 +31,41 @@ export default async function ReservationsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight text-white">Reservations</h1>
-        <Link 
-          href="/dashboard/reservations/new"
-          className="rounded-md bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow hover:bg-zinc-200"
-        >
-          New Reservation
+        <Link href="/dashboard/reservations/new">
+          <Button>New Reservation</Button>
         </Link>
       </div>
 
       <div className="rounded-md border border-zinc-800 bg-zinc-900 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-zinc-300">
-            <thead className="border-b border-zinc-800 bg-zinc-900/50 text-xs uppercase">
-              <tr>
-                <th scope="col" className="px-6 py-4 font-medium text-zinc-400">Guest</th>
-                <th scope="col" className="px-6 py-4 font-medium text-zinc-400">Room</th>
-                <th scope="col" className="px-6 py-4 font-medium text-zinc-400">Check In</th>
-                <th scope="col" className="px-6 py-4 font-medium text-zinc-400">Check Out</th>
-                <th scope="col" className="px-6 py-4 font-medium text-zinc-400">Status</th>
-                <th scope="col" className="px-6 py-4 font-medium text-zinc-400 text-right">Amount</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-800">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-zinc-800 hover:bg-transparent">
+                <TableHead className="text-zinc-400">Guest</TableHead>
+                <TableHead className="text-zinc-400">Room</TableHead>
+                <TableHead className="text-zinc-400">Check In</TableHead>
+                <TableHead className="text-zinc-400">Check Out</TableHead>
+                <TableHead className="text-zinc-400">Status</TableHead>
+                <TableHead className="text-zinc-400 text-right">Amount</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {error || !reservations?.length ? (
-                <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-zinc-500">
+                <TableRow className="border-zinc-800 hover:bg-transparent">
+                  <TableCell colSpan={6} className="h-24 text-center text-zinc-500">
                     No reservations found.
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ) : (
                 reservations.map((res: any) => (
-                  <tr key={res.id} className="hover:bg-zinc-800/50 transition-colors">
-                    <td className="px-6 py-4 font-medium text-zinc-100">
+                  <TableRow key={res.id} className="border-zinc-800 hover:bg-zinc-800/50">
+                    <TableCell className="font-medium text-zinc-100">
                       {res.guests?.first_name} {res.guests?.last_name}
-                    </td>
-                    <td className="px-6 py-4">{res.rooms?.room_number || 'Unassigned'}</td>
-                    <td className="px-6 py-4">{new Date(res.check_in_date).toLocaleDateString()}</td>
-                    <td className="px-6 py-4">{new Date(res.check_out_date).toLocaleDateString()}</td>
-                    <td className="px-6 py-4">
+                    </TableCell>
+                    <TableCell className="text-zinc-300">{res.rooms?.room_number || 'Unassigned'}</TableCell>
+                    <TableCell className="text-zinc-300">{new Date(res.check_in_date).toLocaleDateString()}</TableCell>
+                    <TableCell className="text-zinc-300">{new Date(res.check_out_date).toLocaleDateString()}</TableCell>
+                    <TableCell>
                       <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         res.status === 'confirmed' ? 'bg-blue-500/10 text-blue-500' :
                         res.status === 'checked_in' ? 'bg-green-500/10 text-green-500' :
@@ -68,13 +74,13 @@ export default async function ReservationsPage() {
                       }`}>
                         {res.status.replace('_', ' ')}
                       </span>
-                    </td>
-                    <td className="px-6 py-4 text-right">${res.total_amount}</td>
-                  </tr>
+                    </TableCell>
+                    <TableCell className="text-right text-zinc-300">${res.total_amount}</TableCell>
+                  </TableRow>
                 ))
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </div>
     </div>

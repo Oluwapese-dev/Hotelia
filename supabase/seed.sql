@@ -1,8 +1,8 @@
--- LuxeHost Demo Data Seed
+-- Hotelia Demo Data Seed
 
 -- Insert a demo tenant
 INSERT INTO tenants (id, name, domain, subscription_status)
-VALUES ('00000000-0000-0000-0000-000000000001', 'LuxeHost Grand Hotel', 'grandhotel.luxehost.com', 'active');
+VALUES ('00000000-0000-0000-0000-000000000001', 'Hotelia Grand Hotel', 'grandhotel.hotelia.com', 'active');
 
 -- Note: In a real environment, users must be created via Supabase Auth API to exist in auth.users first.
 -- For local dev, we will insert a dummy auth user if you use the Studio UI, but for now we skip raw user insertion
@@ -10,7 +10,7 @@ VALUES ('00000000-0000-0000-0000-000000000001', 'LuxeHost Grand Hotel', 'grandho
 
 -- Insert a property for the tenant
 INSERT INTO properties (id, tenant_id, name, address, star_rating, timezone, currency)
-VALUES ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000001', 'LuxeHost Grand Hotel & Spa', '123 Luxury Ave, Beverly Hills, CA', 5, 'America/Los_Angeles', 'USD');
+VALUES ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000001', 'Hotelia Grand Hotel & Spa', '123 Luxury Ave, Beverly Hills, CA', 5, 'America/Los_Angeles', 'USD');
 
 -- Insert Room Types
 INSERT INTO room_types (id, property_id, name, base_price, capacity, description)

@@ -1,5 +1,5 @@
 -- Migration: 20260708224700_initial_schema.sql
--- LuxeHost SaaS - Core Tables and RLS
+-- Hotelia SaaS - Core Tables and RLS
 
 -- Enable UUID extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";

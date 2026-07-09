@@ -1,5 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export default async function CalendarPage() {
   const supabase = await createClient()
@@ -36,8 +37,8 @@ export default async function CalendarPage() {
     <div className="space-y-6 flex flex-col h-full overflow-hidden">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight text-white">Calendar</h1>
-        <Link href="/dashboard/reservations/new" className="rounded-md bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow hover:bg-zinc-200">
-          New Booking
+        <Link href="/dashboard/reservations/new">
+          <Button>New Booking</Button>
         </Link>
       </div>
 

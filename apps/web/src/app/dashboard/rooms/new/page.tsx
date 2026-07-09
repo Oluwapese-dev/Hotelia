@@ -1,6 +1,8 @@
 import { createRoom } from '../../actions'
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 
 export default async function NewRoomPage() {
   const supabase = await createClient()
@@ -25,11 +27,11 @@ export default async function NewRoomPage() {
               <label className="text-sm font-medium leading-none text-zinc-300" htmlFor="room_number">
                 Room Number
               </label>
-              <input
+              <Input
                 id="room_number"
                 name="room_number"
                 required
-                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1 text-sm text-white shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
+                className="bg-zinc-800/50 border-zinc-700 text-white"
               />
             </div>
             <div className="space-y-2">
@@ -40,7 +42,7 @@ export default async function NewRoomPage() {
                 id="status"
                 name="status"
                 defaultValue="clean"
-                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
+                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800/50 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
               >
                 <option value="clean">Clean</option>
                 <option value="dirty">Dirty</option>
@@ -58,7 +60,7 @@ export default async function NewRoomPage() {
                 id="property_id"
                 name="property_id"
                 required
-                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
+                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800/50 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
               >
                 <option value="">Select a property</option>
                 {properties?.map(prop => (
@@ -74,7 +76,7 @@ export default async function NewRoomPage() {
                 id="room_type_id"
                 name="room_type_id"
                 required
-                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
+                className="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-800/50 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-300"
               >
                 <option value="">Select a room type</option>
                 {roomTypes?.map(type => (
@@ -85,12 +87,9 @@ export default async function NewRoomPage() {
           </div>
 
           <div className="flex justify-end pt-4">
-            <button
-              type="submit"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-white px-8 py-2 text-sm font-medium text-zinc-900 shadow transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950"
-            >
+            <Button type="submit" size="lg">
               Add Room
-            </button>
+            </Button>
           </div>
         </form>
       </div>

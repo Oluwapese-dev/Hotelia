@@ -1,6 +1,6 @@
-# LuxeHost SaaS
+# Hotelia SaaS
 
-LuxeHost is a modern, premium Property Management System (PMS) built for boutique hotels and hospitality businesses. It provides a comprehensive dashboard for managing reservations, rooms, guests, and housekeeping in a multi-tenant environment.
+Hotelia is a modern, premium Property Management System (PMS) built for boutique hotels and hospitality businesses. It provides a comprehensive dashboard for managing reservations, rooms, guests, and housekeeping in a multi-tenant environment.
 
 ## 🚀 Tech Stack
 

@@ -1,13 +1,33 @@
 import { login, signup } from './actions'
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+  const params = await searchParams
+  const errorMsg = params?.error as string
+  const successMsg = params?.message as string
+
   return (
     <div className="flex h-screen items-center justify-center bg-zinc-950">
       <div className="w-full max-w-sm rounded-lg border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
         <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-white">LuxeHost</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-white">Hotelia</h1>
           <p className="mt-2 text-sm text-zinc-400">Sign in to your account</p>
         </div>
+
+        {errorMsg && (
+          <div className="mb-6 rounded-md bg-red-500/10 p-4 border border-red-500/20">
+            <p className="text-sm font-medium text-red-500 text-center">{errorMsg}</p>
+          </div>
+        )}
+        
+        {successMsg && (
+          <div className="mb-6 rounded-md bg-emerald-500/10 p-4 border border-emerald-500/20">
+            <p className="text-sm font-medium text-emerald-500 text-center">{successMsg}</p>
+          </div>
+        )}
 
         <form className="space-y-4">
           <div className="space-y-2">

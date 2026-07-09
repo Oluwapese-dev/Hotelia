@@ -1,5 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 
 export default async function RoomsPage() {
   const supabase = await createClient()
@@ -18,11 +20,8 @@ export default async function RoomsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight text-white">Rooms</h1>
-        <Link 
-          href="/dashboard/rooms/new"
-          className="rounded-md bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow hover:bg-zinc-200"
-        >
-          Add Room
+        <Link href="/dashboard/rooms/new">
+          <Button>Add Room</Button>
         </Link>
       </div>
 
@@ -33,10 +32,10 @@ export default async function RoomsPage() {
           </div>
         ) : (
           rooms.map((room: any) => (
-            <div key={room.id} className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900 shadow overflow-hidden">
-              <div className="p-5 flex items-start justify-between">
+            <Card key={room.id} className="flex flex-col border-zinc-800 bg-zinc-900 shadow overflow-hidden">
+              <CardHeader className="p-5 flex flex-row items-start justify-between space-y-0">
                 <div>
-                  <h3 className="text-xl font-bold text-white">Room {room.room_number}</h3>
+                  <CardTitle className="text-xl font-bold text-white">Room {room.room_number}</CardTitle>
                   <p className="text-sm text-zinc-400 mt-1">{room.room_types?.name}</p>
                 </div>
                 <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold ${
@@ -47,12 +46,12 @@ export default async function RoomsPage() {
                 }`}>
                   {room.status}
                 </span>
-              </div>
+              </CardHeader>
               <div className="mt-auto border-t border-zinc-800 bg-zinc-950/50 p-4 px-5 text-sm text-zinc-400 flex justify-between">
                 <span>Capacity: {room.room_types?.capacity}</span>
                 <span>${room.room_types?.base_price}/night</span>
               </div>
-            </div>
+            </Card>
           ))
         )}
       </div>
