@@ -45509,12 +45509,12 @@
     {
       "dependent_stable_id": "constraint:_realtime.tenants.jwt_secret_or_jwt_jwks_required",
       "referenced_stable_id": "column:_realtime.tenants.jwt_secret",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:_realtime.tenants.jwt_secret_or_jwt_jwks_required",
       "referenced_stable_id": "column:_realtime.tenants.jwt_secret",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:_realtime.tenants.tenants_pkey",
@@ -45539,12 +45539,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_authorization_url_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.authorization_url",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_authorization_url_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.authorization_url",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_client_id_length",
@@ -45569,12 +45569,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_identifier_format",
       "referenced_stable_id": "column:auth.custom_oauth_providers.identifier",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_identifier_format",
       "referenced_stable_id": "column:auth.custom_oauth_providers.identifier",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_identifier_key",
@@ -45584,12 +45584,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_issuer_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.issuer",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_issuer_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.issuer",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_jwks_uri_https",
@@ -45604,12 +45604,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_jwks_uri_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.jwks_uri",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_jwks_uri_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.jwks_uri",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_name_length",
@@ -45624,17 +45624,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
       "referenced_stable_id": "column:auth.custom_oauth_providers.authorization_url",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
       "referenced_stable_id": "column:auth.custom_oauth_providers.authorization_url",
-      "deptype": "n"
-    },
-    {
-      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
-      "referenced_stable_id": "column:auth.custom_oauth_providers.provider_type",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
@@ -45643,13 +45638,23 @@
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
-      "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
-      "deptype": "a"
+      "referenced_stable_id": "column:auth.custom_oauth_providers.provider_type",
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
       "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
       "deptype": "n"
+    },
+    {
+      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
+      "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
+      "deptype": "a"
+    },
+    {
+      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
+      "referenced_stable_id": "column:auth.custom_oauth_providers.userinfo_url",
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
@@ -45657,19 +45662,14 @@
       "deptype": "n"
     },
     {
-      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oauth2_requires_endpoints",
-      "referenced_stable_id": "column:auth.custom_oauth_providers.userinfo_url",
-      "deptype": "a"
-    },
-    {
-      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_discovery_url_https",
-      "referenced_stable_id": "column:auth.custom_oauth_providers.discovery_url",
-      "deptype": "a"
-    },
-    {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_discovery_url_https",
       "referenced_stable_id": "column:auth.custom_oauth_providers.discovery_url",
       "deptype": "n"
+    },
+    {
+      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_discovery_url_https",
+      "referenced_stable_id": "column:auth.custom_oauth_providers.discovery_url",
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_discovery_url_https",
@@ -45684,12 +45684,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_issuer_https",
       "referenced_stable_id": "column:auth.custom_oauth_providers.issuer",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_issuer_https",
       "referenced_stable_id": "column:auth.custom_oauth_providers.issuer",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_oidc_issuer_https",
@@ -45739,22 +45739,22 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_token_url_https",
       "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_token_url_https",
       "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
-      "deptype": "a"
-    },
-    {
-      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_token_url_length",
-      "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_token_url_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
       "deptype": "n"
+    },
+    {
+      "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_token_url_length",
+      "referenced_stable_id": "column:auth.custom_oauth_providers.token_url",
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_userinfo_url_https",
@@ -45769,12 +45769,12 @@
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_userinfo_url_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.userinfo_url",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.custom_oauth_providers.custom_oauth_providers_userinfo_url_length",
       "referenced_stable_id": "column:auth.custom_oauth_providers.userinfo_url",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.flow_state.flow_state_pkey",
@@ -45999,12 +45999,12 @@
     {
       "dependent_stable_id": "constraint:auth.oauth_authorizations.oauth_authorizations_redirect_uri_length",
       "referenced_stable_id": "column:auth.oauth_authorizations.redirect_uri",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_authorizations.oauth_authorizations_redirect_uri_length",
       "referenced_stable_id": "column:auth.oauth_authorizations.redirect_uri",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_authorizations.oauth_authorizations_resource_length",
@@ -46019,12 +46019,12 @@
     {
       "dependent_stable_id": "constraint:auth.oauth_authorizations.oauth_authorizations_scope_length",
       "referenced_stable_id": "column:auth.oauth_authorizations.scope",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_authorizations.oauth_authorizations_scope_length",
       "referenced_stable_id": "column:auth.oauth_authorizations.scope",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_authorizations.oauth_authorizations_state_length",
@@ -46064,12 +46064,12 @@
     {
       "dependent_stable_id": "constraint:auth.oauth_clients.oauth_clients_client_name_length",
       "referenced_stable_id": "column:auth.oauth_clients.client_name",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_clients.oauth_clients_client_name_length",
       "referenced_stable_id": "column:auth.oauth_clients.client_name",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_clients.oauth_clients_client_uri_length",
@@ -46144,12 +46144,12 @@
     {
       "dependent_stable_id": "constraint:auth.oauth_consents.oauth_consents_revoked_after_granted",
       "referenced_stable_id": "column:auth.oauth_consents.revoked_at",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_consents.oauth_consents_revoked_after_granted",
       "referenced_stable_id": "column:auth.oauth_consents.revoked_at",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_consents.oauth_consents_scopes_length",
@@ -46164,12 +46164,12 @@
     {
       "dependent_stable_id": "constraint:auth.oauth_consents.oauth_consents_scopes_not_empty",
       "referenced_stable_id": "column:auth.oauth_consents.scopes",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_consents.oauth_consents_scopes_not_empty",
       "referenced_stable_id": "column:auth.oauth_consents.scopes",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.oauth_consents.oauth_consents_user_client_unique",
@@ -46209,12 +46209,12 @@
     {
       "dependent_stable_id": "constraint:auth.one_time_tokens.one_time_tokens_token_hash_check",
       "referenced_stable_id": "column:auth.one_time_tokens.token_hash",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.one_time_tokens.one_time_tokens_token_hash_check",
       "referenced_stable_id": "column:auth.one_time_tokens.token_hash",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.one_time_tokens.one_time_tokens_user_id_fkey",
@@ -46269,12 +46269,12 @@
     {
       "dependent_stable_id": "constraint:auth.saml_providers.\"entity_id not empty\"",
       "referenced_stable_id": "column:auth.saml_providers.entity_id",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.saml_providers.\"entity_id not empty\"",
       "referenced_stable_id": "column:auth.saml_providers.entity_id",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.saml_providers.\"metadata_url not empty\"",
@@ -46329,12 +46329,12 @@
     {
       "dependent_stable_id": "constraint:auth.saml_relay_states.\"request_id not empty\"",
       "referenced_stable_id": "column:auth.saml_relay_states.request_id",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.saml_relay_states.\"request_id not empty\"",
       "referenced_stable_id": "column:auth.saml_relay_states.request_id",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.saml_relay_states.saml_relay_states_flow_state_id_fkey",
@@ -46444,12 +46444,12 @@
     {
       "dependent_stable_id": "constraint:auth.sso_domains.\"domain not empty\"",
       "referenced_stable_id": "column:auth.sso_domains.domain",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.sso_domains.\"domain not empty\"",
       "referenced_stable_id": "column:auth.sso_domains.domain",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.sso_domains.sso_domains_pkey",
@@ -46479,12 +46479,12 @@
     {
       "dependent_stable_id": "constraint:auth.sso_providers.\"resource_id not empty\"",
       "referenced_stable_id": "column:auth.sso_providers.resource_id",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.sso_providers.\"resource_id not empty\"",
       "referenced_stable_id": "column:auth.sso_providers.resource_id",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.sso_providers.sso_providers_pkey",
@@ -46494,12 +46494,12 @@
     {
       "dependent_stable_id": "constraint:auth.users.users_email_change_confirm_status_check",
       "referenced_stable_id": "column:auth.users.email_change_confirm_status",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.users.users_email_change_confirm_status_check",
       "referenced_stable_id": "column:auth.users.email_change_confirm_status",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.users.users_phone_key",
@@ -46514,12 +46514,12 @@
     {
       "dependent_stable_id": "constraint:auth.webauthn_challenges.webauthn_challenges_challenge_type_check",
       "referenced_stable_id": "column:auth.webauthn_challenges.challenge_type",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:auth.webauthn_challenges.webauthn_challenges_challenge_type_check",
       "referenced_stable_id": "column:auth.webauthn_challenges.challenge_type",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:auth.webauthn_challenges.webauthn_challenges_pkey",
@@ -46624,12 +46624,12 @@
     {
       "dependent_stable_id": "constraint:public.charges.charges_charge_type_check",
       "referenced_stable_id": "column:public.charges.charge_type",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:public.charges.charges_charge_type_check",
       "referenced_stable_id": "column:public.charges.charge_type",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:public.charges.charges_folio_id_fkey",
@@ -46764,12 +46764,12 @@
     {
       "dependent_stable_id": "constraint:public.housekeeping_logs.housekeeping_logs_status_check",
       "referenced_stable_id": "column:public.housekeeping_logs.status",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:public.housekeeping_logs.housekeeping_logs_status_check",
       "referenced_stable_id": "column:public.housekeeping_logs.status",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:public.properties.properties_pkey",
@@ -46779,12 +46779,12 @@
     {
       "dependent_stable_id": "constraint:public.properties.properties_star_rating_check",
       "referenced_stable_id": "column:public.properties.star_rating",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:public.properties.properties_star_rating_check",
       "referenced_stable_id": "column:public.properties.star_rating",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:public.properties.properties_tenant_id_fkey",
@@ -46874,12 +46874,12 @@
     {
       "dependent_stable_id": "constraint:public.reservations.reservations_status_check",
       "referenced_stable_id": "column:public.reservations.status",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:public.reservations.reservations_status_check",
       "referenced_stable_id": "column:public.reservations.status",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:public.reservations.reservations_tenant_id_fkey",
@@ -47129,22 +47129,22 @@
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_10.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_10.binary_payload",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_10.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_10.binary_payload",
-      "deptype": "a"
-    },
-    {
-      "dependent_stable_id": "constraint:realtime.messages_2026_07_10.messages_payload_exclusive",
-      "referenced_stable_id": "column:realtime.messages_2026_07_10.payload",
       "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_10.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_10.payload",
       "deptype": "a"
+    },
+    {
+      "dependent_stable_id": "constraint:realtime.messages_2026_07_10.messages_payload_exclusive",
+      "referenced_stable_id": "column:realtime.messages_2026_07_10.payload",
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_11.messages_2026_07_11_pkey",
@@ -47169,12 +47169,12 @@
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_11.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_11.payload",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_11.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_11.payload",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_12.messages_2026_07_12_pkey",
@@ -47199,12 +47199,12 @@
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_12.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_12.payload",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages_2026_07_12.messages_payload_exclusive",
       "referenced_stable_id": "column:realtime.messages_2026_07_12.payload",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "constraint:realtime.messages.messages_payload_exclusive",
@@ -49979,12 +49979,12 @@
     {
       "dependent_stable_id": "index:auth.sso_domains.sso_domains_domain_idx",
       "referenced_stable_id": "table:auth.sso_domains",
-      "deptype": "a"
+      "deptype": "n"
     },
     {
       "dependent_stable_id": "index:auth.sso_domains.sso_domains_domain_idx",
       "referenced_stable_id": "table:auth.sso_domains",
-      "deptype": "n"
+      "deptype": "a"
     },
     {
       "dependent_stable_id": "index:auth.sso_domains.sso_domains_pkey",
@@ -54602,22 +54602,22 @@
       "deptype": "n"
     },
     {
-      "dependent_stable_id": "unknown:pg_class.16999",
+      "dependent_stable_id": "unknown:pg_class.16995",
       "referenced_stable_id": "column:realtime.messages.extension",
       "deptype": "a"
     },
     {
-      "dependent_stable_id": "unknown:pg_class.16999",
+      "dependent_stable_id": "unknown:pg_class.16995",
       "referenced_stable_id": "column:realtime.messages.inserted_at",
       "deptype": "a"
     },
     {
-      "dependent_stable_id": "unknown:pg_class.16999",
+      "dependent_stable_id": "unknown:pg_class.16995",
       "referenced_stable_id": "column:realtime.messages.private",
       "deptype": "a"
     },
     {
-      "dependent_stable_id": "unknown:pg_class.16999",
+      "dependent_stable_id": "unknown:pg_class.16995",
       "referenced_stable_id": "column:realtime.messages.topic",
       "deptype": "a"
     },
