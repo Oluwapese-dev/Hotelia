@@ -131,7 +131,7 @@ export async function updateReservationStatus(reservationId: string, status: str
   // Fetch reservation details to get the room_id
   const { data: reservation } = await supabase
     .from('reservations')
-    .select('room_id')
+    .select('room_id, guest_id, total_amount, tenant_id')
     .eq('id', reservationId)
     .single()
 
@@ -168,6 +168,36 @@ export async function updateReservationStatus(reservationId: string, status: str
       entity_id: reservation.room_id,
       details: { new_status: 'dirty', reason: 'guest_checkout' }
     })
+
+    // Phase 12: Award Loyalty Points
+    if (reservation.guest_id && reservation.total_amount && reservation.tenant_id) {
+      const pointsEarned = Math.floor(Number(reservation.total_amount) / 10)
+      
+      if (pointsEarned > 0) {
+        // Log transaction
+        await supabase.from('loyalty_transactions').insert({
+          tenant_id: reservation.tenant_id,
+          guest_id: reservation.guest_id,
+          points: pointsEarned,
+          transaction_type: 'earned',
+          description: `Stay completed. Reservation ID: ${reservationId}`
+        })
+        
+        // Update guest balance
+        const { data: guestData } = await supabase
+          .from('guests')
+          .select('loyalty_points')
+          .eq('id', reservation.guest_id)
+          .single()
+          
+        if (guestData) {
+          await supabase
+            .from('guests')
+            .update({ loyalty_points: (guestData.loyalty_points || 0) + pointsEarned })
+            .eq('id', reservation.guest_id)
+        }
+      }
+    }
   }
 
   // Audit Log

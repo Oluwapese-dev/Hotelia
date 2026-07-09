@@ -71,6 +71,7 @@ export function SidebarNav({ role }: { role: string }) {
 
       {isManagerOrAbove && (
         <NavGroup title="Management">
+          <LinkItem href="/dashboard/crm" label="Guest CRM" />
           <LinkItem href="/dashboard/reports" label="Reports" />
           <LinkItem href="/dashboard/night-audit" label="Night Audit" />
           <LinkItem href="/dashboard/yield-management" label="Yield Management" />

@@ -141,6 +141,9 @@ export default async function BookingCheckoutPage(props: { searchParams?: Promis
             <Button type="submit" className="w-full h-14 text-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl">
               Confirm Booking
             </Button>
+            <p className="text-center text-sm text-zinc-500 mt-4">
+              Returning Guest? Your loyalty tier discounts will be automatically applied to your final bill!
+            </p>
           </form>
         </div>
 
