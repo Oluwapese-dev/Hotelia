@@ -87,6 +87,9 @@ export default async function SettingsPage(props: { searchParams?: Promise<{ [ke
           <a href="/dashboard/settings/subscription" className="text-sm font-medium text-zinc-400 hover:text-white pb-2 transition-colors">
             Subscription
           </a>
+          <a href="/dashboard/settings/pos" className="text-sm font-medium text-zinc-400 hover:text-white pb-2 transition-colors">
+            POS & Outlets
+          </a>
           <a href="#api-keys" className="text-sm font-medium text-zinc-400 hover:text-white pb-2 transition-colors flex items-center gap-1">
             <Key className="w-4 h-4" />
             API Keys

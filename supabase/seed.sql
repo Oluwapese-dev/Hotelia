@@ -44,3 +44,18 @@ VALUES
 INSERT INTO charges (folio_id, amount, description, charge_type)
 VALUES
 ('00000000-0000-0000-0000-000000000007', 350.00, 'Room Rate - Night 1', 'room');
+
+-- Insert POS Outlets
+INSERT INTO pos_outlets (id, tenant_id, name, type, status)
+VALUES
+('00000000-0000-0000-0000-000000000008', '00000000-0000-0000-0000-000000000001', 'Lobby Bar', 'bar', 'active'),
+('00000000-0000-0000-0000-000000000009', '00000000-0000-0000-0000-000000000001', 'Serenity Spa', 'spa', 'active');
+
+-- Insert POS Items
+INSERT INTO pos_items (tenant_id, outlet_id, name, price, category, status)
+VALUES
+('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000008', 'Signature Cocktail', 18.00, 'Beverages', 'active'),
+('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000008', 'Craft Beer', 9.00, 'Beverages', 'active'),
+('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000008', 'Truffle Fries', 12.00, 'Snacks', 'active'),
+('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000009', 'Deep Tissue Massage (60m)', 120.00, 'Massages', 'active'),
+('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000009', 'Aromatherapy Facial', 95.00, 'Facials', 'active');
