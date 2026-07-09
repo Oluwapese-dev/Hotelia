@@ -4,9 +4,13 @@
 INSERT INTO tenants (id, name, domain, subscription_status)
 VALUES ('00000000-0000-0000-0000-000000000001', 'Hotelia Grand Hotel', 'grandhotel.hotelia.com', 'active');
 
--- Note: In a real environment, users must be created via Supabase Auth API to exist in auth.users first.
--- For local dev, we will insert a dummy auth user if you use the Studio UI, but for now we skip raw user insertion
--- to avoid violating the FK constraint on auth.users unless we insert into auth.users directly.
+-- Insert Default Admin User
+-- Note: In a real environment, users must be created via Supabase Auth API.
+INSERT INTO auth.users (id, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, aud, role)
+VALUES ('00000000-0000-0000-0000-000000000099', 'admin@hotelia.com', crypt('password123', gen_salt('bf')), CURRENT_TIMESTAMP, '{"provider": "email", "providers": ["email"]}', '{}', 'authenticated', 'authenticated');
+
+INSERT INTO public.users (id, tenant_id, role, first_name, last_name)
+VALUES ('00000000-0000-0000-0000-000000000099', '00000000-0000-0000-0000-000000000001', 'super_admin', 'Admin', 'User');
 
 -- Insert a property for the tenant
 INSERT INTO properties (id, tenant_id, name, address, star_rating, timezone, currency)
